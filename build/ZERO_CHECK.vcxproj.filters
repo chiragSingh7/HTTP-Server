@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\dhima\Desktop\Projects\Real Time HTTP Server\build\CMakeFiles\02637394232a807b70e605ffbc34a2dc\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{05E4D725-3F08-305A-B452-50B9ACD3265B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

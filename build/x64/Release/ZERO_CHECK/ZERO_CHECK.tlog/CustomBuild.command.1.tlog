@@ -1,0 +1,10 @@
+^C:\USERS\DHIMA\DESKTOP\PROJECTS\REAL TIME HTTP SERVER\BUILD\CMAKEFILES\02637394232A807B70E605FFBC34A2DC\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/dhima/Desktop/Projects/Real Time HTTP Server" "-BC:/Users/dhima/Desktop/Projects/Real Time HTTP Server/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "C:/Users/dhima/Desktop/Projects/Real Time HTTP Server/build/RealtimeServer.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

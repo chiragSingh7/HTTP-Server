@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realtime Server — Browser Client</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Realtime Server</h1>
+        <p class="subtitle">WebSocket chat, files, and streams — bridged with binary TCP on port 9000</p>
+      </div>
+      <div class="status" id="status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Disconnected</span>
+      </div>
+    </header>
+
+    <section class="panel settings">
+      <label>
+        WebSocket URL
+        <input type="text" id="ws-url" value="ws://127.0.0.1:8080/ws" spellcheck="false" />
+      </label>
+      <div class="actions">
+        <button type="button" id="btn-connect" class="primary">Connect</button>
+        <button type="button" id="btn-disconnect" disabled>Disconnect</button>
+        <button type="button" id="btn-use-page-ws" title="Set WebSocket URL from this page's address (required on phone)">
+          Use page address
+        </button>
+      </div>
+      <details class="phone-help">
+        <summary>Connect from your phone</summary>
+        <ol>
+          <li>PC and phone on the <strong>same Wi‑Fi</strong> (not guest network).</li>
+          <li>On PC run <code>ipconfig</code> — note IPv4 (e.g. <code>192.168.1.50</code>).</li>
+          <li>Allow port <strong>8080</strong> in Windows Firewall (run <code>scripts\allow-firewall.ps1</code> as Admin).</li>
+          <li>On phone open <code>http://&lt;PC-IP&gt;:8080</code> (example: <code>http://192.168.1.50:8080</code>).</li>
+          <li>Tap <strong>Use page address</strong>, then <strong>Connect</strong>.</li>
+        </ol>
+        <p class="phone-help-warn">Do not use <code>127.0.0.1</code> on your phone — that means the phone itself, not your PC.</p>
+      </details>
+    </section>
+
+    <main class="panel chat">
+      <ul id="messages" class="messages" aria-live="polite"></ul>
+      <form id="chat-form" class="composer">
+        <input type="text" id="message-input" placeholder="Chat message…" autocomplete="off" disabled />
+        <button type="submit" id="btn-send" class="primary" disabled>Send</button>
+      </form>
+      <div class="media-actions">
+        <label class="file-label">
+          Send file
+          <input type="file" id="file-input" disabled />
+        </label>
+        <button type="button" id="btn-send-stream" disabled>Send test audio stream</button>
+      </div>
+      <p id="transfer-status" class="transfer-status" hidden aria-live="polite"></p>
+    </main>
+
+    <footer class="footer">
+      <span>Binary protocol over WebSocket; TCP Python clients receive the same broadcasts.</span>
+      <a href="/health">/health</a>
+    </footer>
+  </div>
+  <script type="module" src="/app.js?v=4"></script>
+</body>
+</html>
